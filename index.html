@@ -1,35 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-<title>Overload — Progress Log</title>
-<meta name="description" content="Progressive Overload & Fitness Tracker" />
-<meta name="theme-color" content="#101215" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Overload" />
-<link rel="manifest" href="./manifest.json" />
-<link rel="icon" href="./icon-192.png" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Overload — Progress Log</title>
+  <meta name="description" content="Progressive Overload & Fitness Tracker" />
+  <meta name="theme-color" content="#101215" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Overload" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
-<!-- Tailwind JIT (compiles arbitrary-value classes like text-[11px] at runtime) -->
-<script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind JIT -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-<style>
-  html, body { margin: 0; padding: 0; background: #101215; overscroll-behavior: none; }
-  #root { min-height: 100vh; }
-</style>
+  <style>
+    html, body { margin: 0; padding: 0; background: #101215; overscroll-behavior: none; }
+    #root { min-height: 100vh; }
+
+    /* Splash Screen Overlay */
+    #splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .splash-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Line Rotation Animation */
+    .anim-line {
+      width: 60px;
+      height: 4px;
+      background-color: #38bdf8;
+      border-radius: 2px;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+      animation: rotateLine 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Text Fade-In */
+    .branding-text {
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInText 1.2s ease forwards 1s;
+    }
+
+    @keyframes rotateLine {
+      0% { transform: rotate(90deg) scaleX(0.5); }
+      50% { transform: rotate(90deg) scaleX(1); }
+      100% { transform: rotate(0deg) scaleX(1.2); }
+    }
+
+    @keyframes fadeInText {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
 </head>
 <body>
-<div id="root"></div>
-<script src="./app.bundle.js"></script>
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+
+  <!-- Professional Splash Screen -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="anim-line"></div>
+      <p class="branding-text">Presented by Ismail & team</p>
+    </div>
+  </div>
+
+  <div id="root"></div>
+
+  <!-- App Bundle -->
+  <script src="./app.bundle.js"></script>
+
+  <!-- Service Worker & Splash Controller Script -->
+  <script>
+    // Hide Splash Screen after animation finishes
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+          splash.classList.add('splash-hidden');
+        }
+      }, 2800);
     });
-  }
-</script>
+
+    // Register Service Worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
